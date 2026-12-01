@@ -14,19 +14,19 @@ Sole author: method, experiments, and writing. Started as a course project in Hi
 <!-- prettier-ignore-start -->
 
 > ##### Summary
->**Research question:** given a limited computational budget, how should (relatively expensive) finite-element analyses be allocated to make neural topology optimization reliable?<br><br>
-> Every deployed design is checked by at least one finite-element analysis (FEA), so I evaluate neural topology
-> optimization by **what it delivers per analysis**, at equal material. With the check alone, the network output
-> matches about **10** plain SIMP steps; spending two more analyses on SIMP steps from it matches **33 to over 50**.
-> The check also shows which designs need those steps: escalating only the flagged ones, with conformal risk control,
-> keeps designs with more than 10% error below **5%** at an average of **1.11–1.23 analyses per problem**.
+>**Research question:** How should a limited budget of expensive finite-element analyses (FEA) be allocated at deployment to make neural topology optimization reliable?<br><br>
+> Every deployed design is checked by at least one FEA. I propose a pipeline to identify unreliable designs and adaptively allocate FEA budget, achieving statistical control over tail error with an amortized cost of **only ~ 1 FEA per problem**.<br>
+> With four analyses (three iterations plus the check), designs started from the network are as accurate as 100–200 iterations of the classical optimizer, **25–50× fewer analyses**.
+> Most designs do not even need that: the check flags the bad ones, and extra analyses are spent only on these 
+> escalated cases.<br>With conformal risk control, this adaptive allocation keeps designs with more than 10% error below **5%** at an average of
+> **1.1–1.2 analyses per problem**.
 {: .block-tip style="font-size: 1rem; --global-tip-block: #116679; --global-tip-block-bg: #91bed644; --global-tip-block-text: var(--global-text-color); --global-tip-block-title: #116679" }
 
 <!-- prettier-ignore-end -->
 
 <div class="row">
     <div class="col-sm mt-3 mt-md-0">
-        {% include figure.liquid loading="eager" path="assets/img/projects/neural_topo/examples.png" caption="Test problems (red arrow: load, green: supports).<br>Rows: references and results after allocated FEA budgets<br>CE: compliance error." class="img-fluid rounded z-depth-1" %}
+        {% include figure.liquid loading="eager" path="assets/img/projects/neural_topo/examples.png" caption="4 Worst Test Problems (largest compliance error).<br>Rows: references and results after allocated FEA budgets.<br>red arrow: load, green: supports.<br>CE: compliance error." class="img-fluid rounded z-depth-1" %}
     </div>
 </div>
 
@@ -39,33 +39,38 @@ percent of their designs miss a member and are **more than twice** as compliant 
 
 ### An FEA-budget protocol
 
-Five rules for comparing models fairly: every design black and white at **exactly its target volume** (extra material
-alone lowers compliance); **every analysis counted**, the final check included; the **error tail** (p90, failure rate)
-reported at budgets of one to four analyses against plain SIMP, summarized as **plain-SIMP-equivalent steps**;
-differences read against the **noise of the reference designs**; and a **risk-controlled operating point** chosen on
-unseen validation problems.
+**Five rules for fair, deployment-oriented evaluation:**
+
+- **Equal material.** Evaluate all binary designs at their exact target volume, eliminating the compliance advantage of extra material.
+- **Full FEA accounting.** Count every analysis, including the mandatory final verification.
+- **Tail performance under fixed budgets.** Report p90 compliance error and failure rate at fixed FEA budgets, benchmarked against plain SIMP and summarized as plain-SIMP-equivalent steps.
+- **Reference noise floor.** Interpret performance differences relative to the numerical variability of the reference solutions.
+- **Risk-controlled deployment.** Calibrate the escalation threshold on unseen validation problems to minimize the expected FEA budget while meeting a prescribed risk tolerance.
 
 ### The check finds the bad designs
 
 The share of strain energy carried by void elements in the check analysis detects designs with more than 10% error
 (AUROC **0.95–0.97**) and failures (**0.99–1.00**), better than the network's own uncertainty. Spending further SIMP
 steps only on flagged designs, with the threshold set by conformal risk control [3], keeps the test risk below the target
-in every feasible case. On problems unlike the training data, the escalation rate jumps from 3–6% to 60–68% and serves as
+in every case tested. On problems unlike the training data, the escalation rate jumps from 3–6% to 60–68% and serves as
 an alarm.
 
 <div class="row">
     <div class="col-sm-8 mt-3 mt-md-0" style="margin: 0 auto">
-        {% include figure.liquid path="assets/img/projects/neural_topo/adaptive.png" caption="Error tail vs mean analyses per problem: escalating the designs flagged by the check comes close to an oracle that knows the true error; random escalation does not help." class="img-fluid rounded z-depth-1" %}
+        {% include figure.liquid path="assets/img/projects/neural_topo/adaptive.png" caption="Error tail vs mean analyses per problem: escalating the designs flagged by the check comes close to an oracle that knows the true error." class="img-fluid rounded z-depth-1" %}
     </div>
 </div>
 
 ### What a few analyses buy
 
-- **Check only (1 FEA):** with a skeleton-guided cut that reconnects weak members at constant volume, every model matches
-  **8–10** plain SIMP steps; the cut lowers the error tail of NITO models by **41–57%**.
-- **2–3 FEA:** SIMP steps started from the NITO output match **33 to over 50** plain SIMP steps; fine-tuning no longer matters.
+- **1 FEA (check only):** a skeleton-guided cut that reconnects weak members at constant volume lowers the error tail of
+  NITO models by **41–57%**.
+- **4 FEA (3 iterations + check):** as accurate as a converged classical run of 100–200 iterations; from here on,
+  fine-tuning the network provides little additional benefit.
+- **21 FEA:** only **1.8%** of designs are more than 1% worse than the reference, against **13.8%** after 201 FEA
+  without the network.
 - **A good design is not a good start:** OAT, a latent diffusion model, gives better typical designs, but its almost
-  binary output gives SIMP a weak start (three steps match only 20 plain steps).
+  binary output gives the optimizer a weak start: after 4 FEA its error tail is still twice that of NITO, an earlier model with a simpler architecture and a lower training cost.
 
 <div class="row">
     <div class="col-sm-7 mt-3 mt-md-0" style="margin: 0 auto">
