@@ -85,9 +85,9 @@ I thank Prof. Matthew G. Knepley for his helpful feedback on this project in the
 ### Manuscript
 
 ```bibtex
-@unpublished{huang2026spending,
+@unpublished{huang2026budget,
   author = {Huang, Yixiao},
-  title  = {Spending the First Finite-Element Analyses: A Budget-Aware Protocol for Evaluating and Deploying Neural Topology Optimization},
+  title  = {Budget-Aware Neural Topology Optimization: Physics-Based Checks and Risk-Controlled Allocation of Finite-Element Analyses},
   year   = {2026},
   note   = {Manuscript in preparation}
 }

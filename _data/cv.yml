@@ -36,7 +36,7 @@ cv:
       - institution: Xi'an University of Architecture and Technology
         degree: B.Eng. in Architecture
         location: Xi'an, China
-        date: 2015-06
+        date: 2015-07
 
     Publications:
       # rejected at ALENEX 2027
@@ -50,7 +50,7 @@ cv:
           <small><em>Role:</em> graph generators with unit tests for the group's codebase; instrumentation of Dani–Hayes
           to log its path-repair cases (even/odd cycles, pruning) and plot its behavior.</small>
 
-      - title: "Reducing the Error Tail of Neural Implicit Topology Optimization: Skeleton-Guided Fine-Tuning and Calibrated Thresholding"
+      - title: "Budget-Aware Neural Topology Optimization: Physics-Based Checks and Risk-Controlled Allocation of Finite-Element Analyses"
         publisher: Manuscript in preparation
         date: "2026"
         summary: "**Yixiao Huang**"
@@ -63,8 +63,8 @@ cv:
         end_date: 2025-07
         # highlights:
 
-      - position: Engineer, Digital Technology Specialist
-        company: Kaisheng, CCDI
+      - position: Architectural & Construction Project Engineer
+        company: Kaisheng, CCDI, Liyayuan
         start_date: 2015-05
         end_date: 2021-05
         # highlights:
