@@ -1,7 +1,7 @@
 ---
 layout: page
 title: Neural Implicit Field Topology Optimization
-description: Reducing the error tail of neural implicit topology optimization · individual research paper · UB, 2026
+description: Budget-aware evaluation and deployment of neural topology optimization · individual research paper · UB, 2026
 img: assets/img/projects/neural_topo/examples.png # thumbnail
 importance: 1
 category: AI
@@ -14,71 +14,62 @@ Sole author: method, experiments, and writing. Started as a course project in Hi
 <!-- prettier-ignore-start -->
 
 > ##### Summary
->
-> I present a near-zero-overhead fine-tuning and post-processing pipeline for pretrained neural topology optimization models
-> (Skeleton Recall fine-tuning, calibrated thresholding, morphological closing). At equal material, it cuts the 90th-percentile
-> compliance error from **16.8% to 6.2%** and the failure rate from **1.5% to 0.5%**, about **two-thirds lower**.
+>**Research question:** given a limited computational budget, how should (realtively expensive) finite-element analyses be allocated to make neural topology optimization reliable?<br><br>
+> Every deployed design is checked by at least one finite-element analysis (FEA), so I evaluate neural topology
+> optimization by **what it delivers per analysis**, at equal material. With the check alone, the network output
+> matches about **10** plain SIMP steps; spending two more analyses on SIMP steps from it matches **33 to over 50**.
+> The check also shows which designs need those steps: escalating only the flagged ones, with conformal risk control,
+> keeps designs with more than 10% error below **5%** at an average of **1.11–1.23 analyses per problem**.
 {: .block-tip style="font-size: 1rem; --global-tip-block: #116679; --global-tip-block-bg: #91bed644; --global-tip-block-text: var(--global-text-color); --global-tip-block-title: #116679" }
 
 <!-- prettier-ignore-end -->
 
 <div class="row">
     <div class="col-sm mt-3 mt-md-0">
-        {% include figure.liquid loading="eager" path="assets/img/projects/neural_topo/examples.png" caption="Selected test problems at the same amount of material (red arrow: load, green: supports).<br>Plain fine-tuning (middle) leaves a member broken or missing whereas skeleton-guided fine-tuning (bottom) keeps the load path connected. <br>CE: compliance error; BCE: binary cross entropy" class="img-fluid rounded z-depth-1" %}
+        {% include figure.liquid loading="eager" path="assets/img/projects/neural_topo/examples.png" caption="Test problems (red arrow: load, green: supports).<br>Rows: references and results after allocated FEA budgets<br>CE: compliance error." class="img-fluid rounded z-depth-1" %}
     </div>
 </div>
 
-Neural networks can predict a near-optimal structural layout in a single forward pass, instead of the hundreds of
-finite-element analyses (FEA) that classical topology optimization (SIMP) needs. On average they are already very good:
-for NITO [1], a neural implicit model, the median compliance error is below **1%**. The problem is the **tail**: a few percent
-of the predicted designs miss a member or break a load path, and their compliance is **more than double** the SIMP reference.
-In structural design, one broken load path can make a design unusable, so the tail matters more than the average.
+### Heavy-tail
 
-This project targets that tail. All models are compared at the **same amount of material**, since adding material lowers
-compliance by itself and can make any method look better.
+Neural networks such as NITO [1] and OAT [2] predict a near-optimal structural layout in one forward pass instead of the
+hundreds of FEA that classical topology optimization (SIMP) needs. Their median error is below **1%**, but one to two
+percent of their designs miss a member and are **more than twice** as compliant as the optimum. In structural design,
+**that tail is what matters.**
 
-### Skeleton-guided fine-tuning
+### An FEA-budget protocol
 
-Pixel-wise training losses treat every pixel the same, but most pixel errors are either harmless or easy to fix. The
-failures are missing **centerlines**, often of thin strut-like members. I fine-tune NITO with an extra term that rewards
-material on the skeleton of every member of the reference design (a Skeleton Recall loss [2]), which needs only the
-reference design and no FEA during training.
+Five rules for comparing models fairly: every design black and white at **exactly its target volume** (extra material
+alone lowers compliance); **every analysis counted**, the final check included; the **error tail** (p90, failure rate)
+reported at budgets of one to four analyses against plain SIMP, summarized as **plain-SIMP-equivalent steps**;
+differences read against the **noise of the reference designs**; and a **risk-controlled operating point** chosen on
+unseen validation problems.
 
-With every design cut at exactly its target volume,
+### The check finds the bad designs
 
-- the 90th percentile of the compliance error drops from **16.8% to 6.2%**
-- failure ($\frac{\text{error}}{\text{error}_{gt}} \ge 2$) from **1.5% to 0.5%**.
+The share of strain energy carried by void elements in the check analysis detects designs with more than 10% error
+(AUROC **0.95–0.97**) and failures (**0.99–1.00**), better than the network's own uncertainty. Spending further SIMP
+steps only on flagged designs, with the threshold set by conformal risk control [3], keeps the test risk below the target
+in every feasible case. On problems unlike the training data, the escalation rate jumps from 3–6% to 60–68% and serves as
+an alarm.
 
-<small>(1,000 test problems, 3 seeds; the 95% confidence interval of the gain excludes zero in every seed).</small>
-
-In contrast, losses that re-weight pixels (by load path, thin members, optimality conditions, or focal loss) do not achieve this: they only shift the binarization threshold locally, moving the model along the baseline's compliance–material curve.
-
-### Calibrated thresholding
-
-Network outputs are continuous densities that must be thresholded into a solid/void design. Instead of the usual fixed
-0.5, I calibrate one global threshold per material budget on validation problems; on new problems it hits the target volume
-within **0.1 percentage points**. At the same average material and at negligible extra cost, it yields a smaller error tail
-than cutting each design at its own target volume, because the network's uncertainty steers the extra material to the
-hardest problems.
-
-<!-- col-sm-7 ≈ 60% width on desktop, full width on phones; margin auto centers it -->
 <div class="row">
-    <div class="col-sm-7 mt-3 mt-md-0" style="margin: 0 auto">
-        {% include figure.liquid path="assets/img/projects/neural_topo/budget.png" caption="Extra material budget - compliance-error tail.<br>Solid: calibrated global threshold; dashed: non-calibrated cut at its own target volume." class="img-fluid rounded z-depth-1" %}
+    <div class="col-sm-8 mt-3 mt-md-0" style="margin: 0 auto">
+        {% include figure.liquid path="assets/img/projects/neural_topo/adaptive.png" caption="Error tail vs mean analyses per problem: escalating the designs flagged by the check comes close to an oracle that knows the true error; random escalation does not help." class="img-fluid rounded z-depth-1" %}
     </div>
 </div>
 
-### Warm start for SIMP
+### What a few analyses buy
 
-On problems like its training data, the network output plus **5 SIMP iterations** already has a smaller error tail than
-plain SIMP after **200 iterations** (200 FEA runs), and the skeleton-guided model saves one to two more iterations when the
-FEA budget is small.
-
-On textbook problems unlike the training data, a cheap connectivity check catches broken network designs and falls back to plain SIMP.
+- **Check only (1 FEA):** with a skeleton-guided cut that reconnects weak members at constant volume, every model matches
+  **8–10** plain SIMP steps; the cut lowers the error tail of NITO models by **41–57%**.
+- **2–3 FEA:** SIMP steps started from the NITO output match **33 to over 50** plain SIMP steps; fine-tuning no longer matters.
+- **A good design is not a good start:** OAT, a latent diffusion model, gives better typical designs, but its almost
+  binary output gives SIMP a weak start (three steps match only 20 plain steps).
 
 <div class="row">
     <div class="col-sm-7 mt-3 mt-md-0" style="margin: 0 auto">
-        {% include figure.liquid path="assets/img/projects/neural_topo/warmstart.png" caption="Error tail vs number of FEA per problem. At 0 FEA the network output is binarized at 0.5." class="img-fluid rounded z-depth-1" %}
+        {% include figure.liquid path="assets/img/projects/neural_topo/fea_budget.png" caption="Error tail vs FEA per problem: plain SIMP vs SIMP steps started from the network output, at equal material." class="img-fluid rounded z-depth-1" %}
     </div>
 </div>
 
@@ -89,9 +80,9 @@ I thank Prof. Matthew G. Knepley for his helpful feedback on this project in the
 ### Manuscript
 
 ```bibtex
-@unpublished{huang2026reducing,
+@unpublished{huang2026spending,
   author = {Huang, Yixiao},
-  title  = {Reducing the Error Tail of Neural Implicit Topology Optimization: Skeleton-Guided Fine-Tuning and Calibrated Thresholding},
+  title  = {Spending the First Finite-Element Analyses: A Budget-Aware Protocol for Evaluating and Deploying Neural Topology Optimization},
   year   = {2026},
   note   = {Manuscript in preparation}
 }
@@ -101,7 +92,5 @@ I thank Prof. Matthew G. Knepley for his helpful feedback on this project in the
 
 1. A. H. Nobari, G. Giannone, L. Regenwetter, F. Ahmed. NITO: Neural Implicit Fields for Resolution-Free and Domain-Adaptable
    Topology Optimization. _Transactions on Machine Learning Research_ (2025). [arXiv:2402.05073](https://arxiv.org/abs/2402.05073)
-2. Y. Kirchhoff et al. Skeleton Recall Loss for Connectivity Conserving and Resource Efficient Segmentation of Thin Tubular
-   Structures. _ECCV 2024_. [arXiv:2404.03010](https://arxiv.org/abs/2404.03010)
-3. R. V. Woldseth, N. Aage, J. A. Baerentzen, O. Sigmund. On the use of artificial neural networks in topology optimisation.
-   _Structural and Multidisciplinary Optimization_ 65, 294 (2022). [doi:10.1007/s00158-022-03347-1](https://doi.org/10.1007/s00158-022-03347-1)
+2. A. H. Nobari, L. Regenwetter, C. Picard, L. Han, F. Ahmed. Optimize Any Topology (OAT). [arXiv:2510.23667](https://arxiv.org/abs/2510.23667)
+3. A. N. Angelopoulos, S. Bates, A. Fisch, L. Lei, T. Schuster. Conformal Risk Control. _ICLR 2024_. [arXiv:2208.02814](https://arxiv.org/abs/2208.02814)
