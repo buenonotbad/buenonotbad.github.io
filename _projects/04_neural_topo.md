@@ -1,7 +1,7 @@
 ---
 layout: page
-title: Neural Implicit Field Topology Optimization
-description: Budget-aware evaluation and deployment of neural topology optimization · individual research paper · UB, 2026
+title: Budget-Aware Neural Topology Optimization
+description: Physics-informed reliability assessment and adaptive allocation of finite-element analyses. · individual research paper · UB, 2026
 img: assets/img/projects/neural_topo/examples.png # thumbnail
 importance: 1
 category: AI
@@ -14,7 +14,7 @@ Sole author: method, experiments, and writing. Started as a course project in Hi
 <!-- prettier-ignore-start -->
 
 > ##### Summary
->**Research question:** given a limited computational budget, how should (realtively expensive) finite-element analyses be allocated to make neural topology optimization reliable?<br><br>
+>**Research question:** given a limited computational budget, how should (relatively expensive) finite-element analyses be allocated to make neural topology optimization reliable?<br><br>
 > Every deployed design is checked by at least one finite-element analysis (FEA), so I evaluate neural topology
 > optimization by **what it delivers per analysis**, at equal material. With the check alone, the network output
 > matches about **10** plain SIMP steps; spending two more analyses on SIMP steps from it matches **33 to over 50**.
