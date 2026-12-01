@@ -41,9 +41,9 @@ percent of their designs miss a member and are **more than twice** as compliant 
 
 **Five rules for fair, deployment-oriented evaluation:**
 
-- **Equal material.** Evaluate all binary designs at their exact target volume, eliminating the compliance advantage of extra material.
+- **Equal material.** Evaluate all binary designs at exact target volume, eliminating the unfair advantage of adding extra material.
 - **Full FEA accounting.** Count every analysis, including the mandatory final verification.
-- **Tail performance under fixed budgets.** Report p90 compliance error and failure rate at fixed FEA budgets, benchmarked against plain SIMP and summarized as plain-SIMP-equivalent steps.
+- **Tail performance under fixed budgets.** Report p90 compliance error and failure rate at fixed FEA budgets, benchmarked against plain SIMP and represented as plain-SIMP-equivalent steps.
 - **Reference noise floor.** Interpret performance differences relative to the numerical variability of the reference solutions.
 - **Risk-controlled deployment.** Calibrate the escalation threshold on unseen validation problems to minimize the expected FEA budget while meeting a prescribed risk tolerance.
 
@@ -57,7 +57,7 @@ an alarm.
 
 <div class="row">
     <div class="col-sm-8 mt-3 mt-md-0" style="margin: 0 auto">
-        {% include figure.liquid path="assets/img/projects/neural_topo/adaptive.png" caption="Error tail vs mean analyses per problem: escalating the designs flagged by the check comes close to an oracle that knows the true error." class="img-fluid rounded z-depth-1" %}
+        {% include figure.liquid path="assets/img/projects/neural_topo/adaptive.png" caption="Error tail vs. mean analyses per problem: escalating the designs flagged by the check is close to an oracle that knows the true error." class="img-fluid rounded z-depth-1" %}
     </div>
 </div>
 
@@ -74,7 +74,7 @@ an alarm.
 
 <div class="row">
     <div class="col-sm-7 mt-3 mt-md-0" style="margin: 0 auto">
-        {% include figure.liquid path="assets/img/projects/neural_topo/fea_budget.png" caption="Error tail vs FEA per problem: plain SIMP vs SIMP steps started from the network output, at equal material." class="img-fluid rounded z-depth-1" %}
+        {% include figure.liquid path="assets/img/projects/neural_topo/fea_budget.png" caption="Error tail (p90 of CE) vs. FEA steps per problem:<br>plain SIMP vs. SIMP steps started from the network output, at equal material." class="img-fluid rounded z-depth-1" %}
     </div>
 </div>
 
