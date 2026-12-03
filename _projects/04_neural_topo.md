@@ -1,7 +1,7 @@
 ---
 layout: page
 title: Budget-Aware Neural Topology Optimization
-description: Physics-informed reliability assessment and adaptive allocation of finite-element analyses. · individual research paper · UB, 2026
+description: Physics-based reliability assessment and adaptive allocation of finite-element analyses. · individual research paper · UB, 2026
 img: assets/img/projects/neural_topo/examples.png # thumbnail
 importance: 1
 category: AI
@@ -50,7 +50,7 @@ percent of their designs miss a member and are **more than twice** as compliant 
 ### The check finds the bad designs
 
 The share of strain energy carried by void elements in the check analysis detects designs with more than 10% error
-(AUROC **0.95–0.97**) and failures (**0.99–1.00**), better than the network's own uncertainty. Spending further SIMP
+(AUROC **0.95–0.97**) and failures (**0.99–1.00**) for both NITO and OAT, better than the network's own uncertainty. Spending further SIMP
 steps only on flagged designs, with the threshold set by conformal risk control [3], keeps the test risk below the target
 in every case tested. On problems unlike the training data, the escalation rate jumps from 3–6% to 60–68% and serves as
 an alarm.
