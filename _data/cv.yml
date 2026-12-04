@@ -47,8 +47,9 @@ cv:
           Dominick Banasik, Alexander Bhalla, Varsha Dani, Thomas P. Hayes, **Yixiao Huang**, Jimmy Li, Seth Pettie, Yongrui Yu
           (alphabetical order)
           <br>
-          <small><em>Role:</em> graph generators with unit tests for the group's codebase; instrumentation of Dani–Hayes
-          to log its path-repair cases (even/odd cycles, pruning) and plot its behavior.</small>
+          <small><em>Role:</em> graph generators, including adversarial instances for Dani–Hayes, with unit tests for the group's codebase;
+          instrumentation of Dani–Hayes to log its path-repair cases (even/odd cycles, pruning)
+          and analysis of its behavior across input size, degree, and bipartiteness.</small>
 
       - title: "Budget-Aware Neural Topology Optimization: Physics-Based Checks and Risk-Controlled Allocation of Finite-Element Analyses"
         publisher: Manuscript in preparation
