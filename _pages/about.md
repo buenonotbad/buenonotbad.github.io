@@ -1,6 +1,6 @@
 ---
 layout: about
-title: about
+title: About
 permalink: /
 subtitle: M.S. Student in Computer Science
 # <br>University at Buffalo, SUNY
@@ -39,9 +39,3 @@ and in Architecture from UCLA.
 My research interests lie at the intersection of robotic fabrication, machine learning, computational structural design, and optimization. In particular, I am interested in integrating structural reasoning and algorithmic methods into the planning and execution of robotic construction, so that structural performance and fabrication decisions are optimized globally rather than in isolation. In the long run, I hope to advance our understanding of robot-assisted structure formation and develop methods that make it both efficient and robust.
 
 > <small><em>This website is under active development; more content is on the way.</em></small>
-
-<!-- Write your biography here. Tell the world about yourself. Link to your favorite [subreddit](https://www.reddit.com). You can put a picture in, too. The code is already in, just name your picture `prof_pic.jpg` and put it in the `img/` folder.
-
-Put your address / P.O. box / other info right below your picture. You can also disable any of these elements by editing `profile` property of the YAML header of your `_pages/about.md`. Edit `_bibliography/papers.bib` and Jekyll will render your [publications page](/al-folio/publications/) automatically.
-
-Link to your social media connections, too. This theme is set up to use [Font Awesome icons](https://fontawesome.com/) and [Academicons](https://jpswalsh.github.io/academicons/), like the ones below. Add your Facebook, Twitter, LinkedIn, Google Scholar, or just disable all of them. -->

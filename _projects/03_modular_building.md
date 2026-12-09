@@ -4,7 +4,7 @@ title: Reconfigurable Modules
 description: Graph-search reconfiguration of a modular structure · individual project · UCLA, 2022
 img: assets/img/projects/modular_building/cover.jpg
 importance: 3
-category: Digital
+category: Simulation
 related_publications: false
 pseudocode: true
 ---

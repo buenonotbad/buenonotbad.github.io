@@ -42,8 +42,9 @@ cv:
       # rejected at ALENEX 2027
       - title: Giving Sublinear Matching Algorithms a Reality Check
         publisher: >-
-          arXiv preprint ·
-          <a href="https://arxiv.org/abs/2612.06127"><i class="ai ai-arxiv" aria-hidden="true"></i> arXiv:2612.06127</a>
+          arXiv preprint
+          <a class="cv-tag" href="https://arxiv.org/abs/2612.06127">arXiv</a>
+          <a class="cv-tag" href="https://arxiv.org/pdf/2612.06127">PDF</a>
         date: "2026"
         summary: >
           Dominick Banasik, Alexander Bhalla, Varsha Dani, Thomas P. Hayes, **Yixiao Huang**, Jimmy Li, Seth Pettie, Yongrui Yu
@@ -55,13 +56,16 @@ cv:
 
       - title: "Budget-Aware Neural Topology Optimization: Physics-Based Checks and Risk-Controlled Allocation of Finite-Element Analyses"
         publisher: >-
-          Manuscript in preparation ·
-          <a href="https://buenonotbad.github.io/projects/04_neural_topo/"><i class="fa-solid fa-globe" aria-hidden="true"></i> Project page</a>
+          Manuscript in preparation
+          <a class="cv-tag" href="https://buenonotbad.github.io/projects/04_neural_topo/">Project</a>
         date: "2026"
         summary: "**Yixiao Huang**"
 
       - title: "Learning to Build by Walking: Reinforcement Learning Synthesizes Editable 3D Models from Occupant Activities"
-        publisher: Manuscript in preparation
+        publisher: >-
+          Manuscript in preparation
+          <a class="cv-tag" href="https://buenonotbad.github.io/projects/05_RL_spatial_synthesis/">Project</a>
+          <a class="cv-tag" href="https://huggingface.co/spaces/hillethz/rl-spatial-generation">Demo</a>
         date: "2026"
         summary: "**Yixiao Huang**"
 

@@ -43,26 +43,206 @@ $theme-color-dark: #cff4ff; // default #2698ba
 @use "typograms";
 
 // ---- my edits ----
-// cv: smaller headings, more space between cards
-.cv .card-title {
-  font-size: 1.35rem;
+// cv: minimal two-column layout (section title left, entries right, hairline between sections)
+// utility classes on the cv markup (p-3, mt-3, ml-md-4, text-center, badge colors) are `!important`
+// inside tailwind's `@layer utilities`, so their overrides must sit in the same layer (see navbar note below)
+@layer utilities {
+  .cv .card.p-3 {
+    margin-top: 0 !important;
+    padding: 1.75rem 0 !important;
+  }
+  .cv .list-group-item h6,
+  .cv .list-group-item p {
+    margin-left: 0 !important;
+  }
+  .cv .list-group-item > .row > div {
+    margin-top: 0 !important;
+    text-align: left !important;
+  }
+  .cv .list-group-item > .row > div:first-child {
+    text-align: right !important;
+  }
+  .cv .table-cv .badge {
+    min-width: 0 !important;
+    background: none !important;
+    color: var(--global-text-color-light) !important;
+    font-weight: 400 !important;
+    text-transform: none !important;
+  }
 }
-.cv .card.mt-3 {
-  margin-top: 2rem !important;
+.cv ul.list-group {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.cv .card {
+  display: grid;
+  grid-template-columns: 9.5rem minmax(0, 1fr);
+  column-gap: 2.5rem;
+  border: 0;
+  border-top: 1px solid var(--global-divider-color);
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+}
+.cv .card .card-title {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.cv .card-text {
+  font-weight: 400 !important;
+}
+.cv .list-group-item {
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.cv .list-group-item + .list-group-item {
+  margin-top: 1.25rem;
+}
+// entry: text left, date + location right
+.cv .list-group-item > .row {
+  flex-direction: row-reverse;
+  flex-wrap: nowrap;
+  gap: 1.5rem;
+  margin: 0;
+}
+.cv .list-group-item > .row > div {
+  max-width: none;
+  padding: 0;
+}
+.cv .list-group-item > .row > div:first-child {
+  flex: 0 0 auto;
+  width: auto;
+  transform: none; /* the theme nudges .date-column 15px left */
+}
+.cv .list-group-item > .row > div:last-child {
+  flex: 1 1 auto;
+  width: auto;
+}
+.cv .table-cv,
+.cv .table-cv td {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.cv .table-cv td {
+  text-align: right;
+}
+// date: plain muted text instead of a colored badge
+.cv .badge {
+  padding: 0;
+  border-radius: 0;
+  box-shadow: none;
+  font-size: 0.95rem;
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.cv .location {
+  margin: 0.15rem 0 0;
+  color: var(--global-text-color-light);
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+.cv .location i {
+  display: none;
+}
+// text: bold title, muted subtitle, normal-weight body
+.cv h6.title {
+  margin-bottom: 0.15rem;
+  font-size: 1.05rem;
+  font-weight: 600 !important;
+  line-height: 1.4;
+}
+.cv h6:not(.title) {
+  margin-bottom: 0.3rem;
+  color: var(--global-text-color-light);
+}
+// publication status ("arXiv preprint") is wrapped in <em> by the theme: keep it upright
+.cv h6:not(.title) em {
+  font-style: normal;
+}
+// publication links: small outlined tags in the theme color (class set in _data/cv.yml)
+.cv a.cv-tag {
+  display: inline-block;
+  margin-left: 0.4rem;
+  padding: 0 0.55rem;
+  border: 1px solid var(--global-theme-color);
+  border-radius: 999px;
+  color: var(--global-theme-color);
+  font-size: 0.78rem;
+  font-weight: 500;
+  line-height: 1.55;
+  vertical-align: 0.06em;
+}
+.cv a.cv-tag:hover {
+  background: var(--global-theme-color);
+  color: var(--global-bg-color);
+  text-decoration: none;
+}
+.cv .list-group-item p:not(.location) {
+  margin-top: 0.3rem;
+  margin-bottom: 0;
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+// pdf link in the title: pill button in the theme color (text uses the page background, so it reads in both modes)
+.post-title > a[href$=".pdf"] {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 0.35rem;
+  padding: 0.35rem 0.95rem;
+  border: 1px solid var(--global-theme-color);
+  border-radius: 999px;
+  background: var(--global-theme-color);
+  color: var(--global-bg-color);
+  font-size: 0.9rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+.post-title > a[href$=".pdf"]::after {
+  content: "Download PDF";
+}
+.post-title > a[href$=".pdf"]:hover {
+  color: var(--global-bg-color);
+  text-decoration: none;
+  opacity: 0.85;
+}
+// phones: one column, date and location after each entry
+@media (max-width: 575.98px) {
+  .cv .card {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 1rem;
+  }
+  .cv .list-group-item > .row {
+    flex-direction: column-reverse;
+    gap: 0.2rem;
+  }
+  @layer utilities {
+    .cv .list-group-item > .row > div:first-child {
+      text-align: left !important;
+    }
+  }
+  .cv .table-cv td {
+    text-align: left;
+  }
+  .cv .table-cv tr {
+    display: inline-block;
+    margin-right: 0.75rem;
+  }
+  .cv .list-group-item + .list-group-item {
+    margin-top: 1.5rem;
+  }
 }
 // hide footer
 footer.fixed-bottom,
 footer.sticky-bottom {
   display: none;
-}
-// cv on mobile: spacing between entries
-@media (max-width: 575.98px) {
-  .cv .date-column p.location {
-    margin: 0.25rem 0 0;
-  }
-  .cv .list-group-item + .list-group-item {
-    margin-top: 1.75rem;
-  }
 }
 // image row: crop images to the same tall shape
 .row.img-tall img {
@@ -94,6 +274,38 @@ footer.sticky-bottom {
     flex: 0 0 58.3333%;
     max-width: 58.3333%;
   }
+}
+// projects page: two columns on desktop (row-cols-md-2 is also missing from the theme's tailwind build)
+@media (min-width: 768px) {
+  .row-cols-md-2 > * {
+    flex: 0 0 50%;
+    max-width: 50%;
+  }
+}
+// project covers: one 16:9 frame; photos fill it, diagrams and screenshots are shown whole on white
+.projects .card img {
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+.projects .card img[src*="/neural_topo/"],
+.projects .card img[src*="/RL_spatial_synthesis/"] {
+  padding: 0.5rem;
+  object-fit: contain;
+  background: #fff;
+}
+.projects .card img[src*="/RL_spatial_synthesis/"] {
+  background: #000; // the Rhino render has a black background
+}
+// card titles: the theme renders them as h2 (2rem), too large for two-column cards
+.projects .card-title {
+  font-size: 1.4rem;
+  font-weight: 500;
+  line-height: 1.3;
+}
+// category headings one step below the project titles (the theme colors them like a divider, too faint at this size)
+.projects h2.category {
+  color: var(--global-text-color-light);
+  font-size: 1.15rem;
 }
 // video embeds (youtube/vimeo): 16:9, full width
 figure iframe {
