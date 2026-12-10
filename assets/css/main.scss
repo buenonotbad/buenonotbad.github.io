@@ -190,8 +190,9 @@ $theme-color-dark: #cff4ff; // default #2698ba
   font-size: 0.95rem;
   line-height: 1.55;
 }
-// pdf link in the title: pill button in the theme color (text uses the page background, so it reads in both modes)
-.post-title > a[href$=".pdf"] {
+// pdf link in the title: pill button in the theme color (text uses the page background, so it reads in both modes);
+// matched by class, not by href: the deploy step's PurgeCSS drops attribute selectors like a[href$=".pdf"]
+.post-title > a.float-right {
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
@@ -205,10 +206,14 @@ $theme-color-dark: #cff4ff; // default #2698ba
   font-weight: 500;
   line-height: 1.4;
 }
-.post-title > a[href$=".pdf"]::after {
+// text only: hide the theme's pdf-file icon
+.post-title > a.float-right i {
+  display: none;
+}
+.post-title > a.float-right::after {
   content: "Download PDF";
 }
-.post-title > a[href$=".pdf"]:hover {
+.post-title > a.float-right:hover {
   color: var(--global-bg-color);
   text-decoration: none;
   opacity: 0.85;
@@ -287,6 +292,8 @@ footer.sticky-bottom {
   aspect-ratio: 16 / 9;
   object-fit: cover;
 }
+// these match covers by image path; PurgeCSS (deploy step) drops attribute selectors, so keep them explicitly
+/*! purgecss start ignore */
 .projects .card img[src*="/neural_topo/"],
 .projects .card img[src*="/RL_spatial_synthesis/"] {
   padding: 0.5rem;
@@ -296,6 +303,7 @@ footer.sticky-bottom {
 .projects .card img[src*="/RL_spatial_synthesis/"] {
   background: #000; // the Rhino render has a black background
 }
+/*! purgecss end ignore */
 // card titles: the theme renders them as h2 (2rem), too large for two-column cards
 .projects .card-title {
   font-size: 1.4rem;
