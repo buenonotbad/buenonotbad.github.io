@@ -33,7 +33,7 @@ matter: a language model turns your description into activities and fills in any
 A design takes about 5–15 s; the first request after a quiet period can take up to a minute while the demo server wakes up.
 
 <div style="width: 100%; border-radius: 0.5rem; overflow: hidden; box-shadow: 0 2px 6px rgba(0,0,0,.15)">
-  <iframe src="https://hillethz-rl-spatial-generation.hf.space" style="width: 100%; height: 900px; border: 0" loading="lazy" title="Activity-driven house generation demo"></iframe>
+    <iframe src="https://hillethz-rl-spatial-generation.hf.space" style="width: 100%; height: 2050px; border: 0" loading="lazy" allow="fullscreen" allowfullscreen title="Activity-driven house generation demo"></iframe>
 </div>
 <p style="text-align: center; font-size: .9rem">If the demo does not load, open it <a href="https://huggingface.co/spaces/hillethz/rl-spatial-generation">on Hugging Face</a>.</p>
 
