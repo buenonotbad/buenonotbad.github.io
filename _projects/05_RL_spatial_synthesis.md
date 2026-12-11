@@ -66,5 +66,4 @@ result is a sequence of operations that can be replayed and edited.
 
 A language model turns a free description of a day into the activity list and can complete the parts of the day the
 description leaves out. Without it, the description is parsed by keywords.<br>
-The trained policy then takes the activity list as input and outputs a trajectory of modeling operations. Finally, a
-Grasshopper script replays this operation history in Rhino, so editing a geometry block directly updates the whole model.
+The trained policy then takes the activity list as input and outputs a trajectory of modeling operations. In seconds, a script replays this operation history and restores a fully textured 3d model with predefined geometry blocks. Editing a geometry block directly updates the model without having to re-sample.
