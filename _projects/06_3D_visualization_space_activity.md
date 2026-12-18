@@ -45,7 +45,7 @@ built from static and transformable platforms. Three kinds of agents share it:
 ### Function approximation: A 'roof' that follows the crowd
 
 The surface is spanned by B-spline curves whose control points sit above the site. At a controllable density, each control point reads the density of people
-beneath it and the curve is interpolated again at an adjustable resolution. The surface approximates the function mapping spatial position to density of the crowd. 
+beneath it and the curve is interpolated again at an adjustable resolution. The surface approximates the function mapping spatial position to density of the crowd.
 
 <div class="row">
     <div class="col-sm mt-3 mt-md-0">
@@ -59,7 +59,6 @@ beneath it and the curve is interpolated again at an adjustable resolution. The 
     </div>
 </div>
 <div class="caption">Sections through the roof: the spline form shifts as the crowd moves between zones</div>
-
 
 <div class="row">
     <div class="col-sm mt-3 mt-md-0">
