@@ -72,9 +72,9 @@ beneath it and the curve is interpolated again at an adjustable resolution. The 
 
 <div class="row">
     <div class="col-sm-6 mt-3 mt-md-0">
-        {% include video.liquid path="https://player.vimeo.com/video/667437966" class="img-fluid rounded z-depth-1" caption="Version 2.0: louver roof" width="100%" height="400" %}
+        {% include video.liquid path="https://www.youtube.com/embed/jdIL1NXVumQ" class="img-fluid rounded z-depth-1" caption="Version 2.0: louver roof" width="100%" height="400" %}
     </div>
     <div class="col-sm-6 mt-3 mt-md-0">
-        {% include video.liquid path="https://player.vimeo.com/video/668631590" class="img-fluid rounded z-depth-1" caption="Version 2.5: openness and color by density" width="100%" height="400" %}
+        {% include video.liquid path="https://www.youtube.com/embed/KgPnK0vyc6U" class="img-fluid rounded z-depth-1" caption="Version 2.5: openness and color by density" width="100%" height="400" %}
     </div>
 </div>
