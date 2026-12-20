@@ -11,7 +11,7 @@ related_publications: false
 Individual academic project @ UCLA · Fall 2021 <br>
 **Tools** · Unity · C#
 
-{% comment %} portfolio project; videos from Youtube {% endcomment %}
+{% comment %} editted {% endcomment %}
 
 <div class="row">
     <div class="col-sm-9 mt-3 mt-md-0" style="margin: 0 auto">
@@ -27,7 +27,7 @@ directly from the changing form.
 
 ### The simulation
 
-The site is a plaza beside the Staples Center in downtown Los Angeles, used for temporary events and exhibitions. It is split into four zones and
+The site is the former Mircrosoft Square (now Peacock Place) across from Staples Center (now Crypto.com Arena) in downtown Los Angeles, used for temporary events and exhibitions. It is split into four zones and
 built from static and transformable platforms. Three kinds of agents share it:
 
 - **Pedestrians** enter the site, walk to random destinations and may hang around. Every so often a pedestrian calls a delivery robot, and when a
